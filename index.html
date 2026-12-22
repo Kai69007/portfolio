@@ -327,12 +327,18 @@ nav .scroll a:hover{background:#111114;color:#fff}
 
 <style>
 .contact{background:radial-gradient(80% 120% at 85% 50%,rgba(158,115,255,.45),transparent 65%),var(--orange);color:#fff;border-top:3px solid #111114}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
 .contact h2{font-size:clamp(40px,6vw,76px)}
 .contact p{font-size:19px;font-weight:600;margin-top:14px;max-width:46ch;color:#F4F1EA}
+.cmeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cphone{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:99px;background:rgba(17,17,20,.28);border:1.5px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font:700 15px/1 var(--mono);letter-spacing:.03em;transition:background .18s,border-color .18s,transform .18s}
+.cphone span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#D4C2FF}
+.cphone:hover{background:#111114;border-color:#fff;transform:translateY(-2px)}
 .contact .cta{justify-content:flex-end;margin:0}
 .contact .b2{background:#111114;color:#fff;border:2px solid #fff;box-shadow:5px 5px 0 #18044D}
 .contact .b2:hover{background:#fff;color:#111114;border-color:#111114;box-shadow:7px 7px 0 #18044D}
+.contact .bcv{background:#fff;color:#111114;border:2px solid #111114;box-shadow:5px 5px 0 #18044D}
+.contact .bcv:hover{background:#111114;color:#fff;border-color:#fff;box-shadow:7px 7px 0 #18044D}
 footer{background:#111114;color:#A5A19A;font-size:14px;border-top:2px solid var(--orange)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer span:first-child{color:#F4F1EA;font-weight:600}
@@ -340,8 +346,12 @@ footer span:last-child{color:#D4C2FF;font-family:var(--mono)}
 @media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.contact .cta{justify-content:flex-start}}
 </style>
 <section class="band contact onor" id="contact"><div class="wrap">
-  <div><h2>Open to work</h2><p>Based in Islamabad and open to on-site, hybrid or remote roles in Flutter, full-stack, UI design or game development.</p></div>
-  <div class="cta"><a class="btn b2" href="https://www.linkedin.com/in/mansoor-haider/">Message me on LinkedIn ↗</a></div>
+  <div>
+    <h2>Open to work</h2>
+    <p>Based in Islamabad and open to on-site, hybrid or remote roles in Flutter, full-stack, UI design or game development.</p>
+    <div class="cmeta"><a class="cphone" href="tel:03087814647"><span>Phone</span><b>03087814647</b></a></div>
+  </div>
+  <div class="cta"><a class="btn b2" href="https://www.linkedin.com/in/mansoor-haider/">Message me on LinkedIn ↗</a><a class="btn bcv" href="Mansoor-Haider-Resume.pdf" download="Mansoor-Haider-Resume.pdf">Download Resume ↓</a></div>
 </div></section>
 <footer class="band" style="padding-block:22px"><div class="wrap"><span>Mansoor Haider · Full-stack developer</span><span>linkedin.com/in/mansoor-haider</span></div></footer>
 
