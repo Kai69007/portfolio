@@ -112,7 +112,8 @@ nav .scroll a:hover{background:#111114;color:#fff}
 #bh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .horizon .wrap{position:relative;z-index:1;width:100%}
 #lens{font-size:clamp(46px,8vw,118px);line-height:.95;text-shadow:3px 3px 0 rgba(107,43,255,.22);color:#111114;max-width:12ch}
-#lens span,#lt span{display:inline-block;will-change:transform}
+#lens .w{display:inline-block;white-space:nowrap}
+#lens .g,#lt span{display:inline-block;will-change:transform}
 #lt{font-size:clamp(18px,2vw,22px);font-weight:600;margin-top:24px;max-width:44ch;color:#2A2926}
 .horizon .cta{margin-top:30px}
 .horizon .hint{margin-top:18px;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.80);border:1px solid rgba(17,17,20,.14);color:#2A2926;font:600 13px/1.2 var(--mono);box-shadow:0 4px 12px rgba(17,17,20,.05)}
@@ -500,9 +501,9 @@ if(fine&&!calm)document.querySelectorAll('.tilt').forEach(el=>{
 
 /* ---------- black hole ---------- */
 const sec=$('horizon'),bh=$('bh'),bx=bh.getContext('2d');
-const wrapLetters=(el,byWord)=>{const t=el.textContent;el.textContent='';(byWord?t.split(/(\s+)/):[...t]).forEach(ch=>{if(/^\s+$/.test(ch)){el.append(ch);return}const s=document.createElement('span');s.textContent=ch;s.setAttribute('aria-hidden','true');el.append(s)})};
+const wrapLetters=(el,byWord)=>{const t=el.textContent;el.textContent='';t.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){el.append(tok);return}if(byWord){const s=document.createElement('span');s.textContent=tok;s.setAttribute('aria-hidden','true');el.append(s);return}const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');[...tok].forEach(ch=>{const s=document.createElement('span');s.className='g';s.textContent=ch;w.append(s)});el.append(w)})};
 wrapLetters($('lens'),false);wrapLetters($('lt'),true);
-const glyphs=[...sec.querySelectorAll('#lens span,#lt span')];let base=[],W=0,H=0,dpr=1;
+const glyphs=[...sec.querySelectorAll('#lens .g,#lt span')];let base=[],W=0,H=0,dpr=1;
 const hole={x:0,y:0,tx:0,ty:0,in:false};
 function measure(){glyphs.forEach(g=>g.style.transform='');const r=sec.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,1.6);bh.width=W*dpr;bh.height=H*dpr;
  base=glyphs.map(g=>{const q=g.getBoundingClientRect();return[q.left-r.left+q.width/2,q.top-r.top+q.height/2]});if(!hole.x){hole.x=W*.75;hole.y=H*.45}}
